@@ -72,11 +72,9 @@ strong{font-weight:600;color:var(--ink-900)}
 .progress{position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--olive-500);transform:scaleX(0);transform-origin:left;pointer-events:none}
 
 /* eyebrow */
-.eyebrow{display:flex;align-items:center;gap:14px;font:500 13px/1 var(--font-sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-500)}
-.eyebrow::before{content:"";width:26px;height:1px;background:currentColor;opacity:.5;flex:none}
-.eyebrow.accent{color:var(--olive-600)}
+.eyebrow{font:700 14px/1.4 var(--font-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--olive-600)}
 .eyebrow.inverse{color:color-mix(in oklab,var(--bone-50) 72%,transparent)}
-.caption{font:500 13px/1.4 var(--font-sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-400)}
+.caption{font:600 15px/1.4 var(--font-sans);color:var(--ink-400)}
 
 /* image frame */
 .frame{position:relative;overflow:hidden;border-radius:44px;aspect-ratio:4/5;background:linear-gradient(150deg,var(--bone-200),var(--bone-300));box-shadow:var(--shadow-md)}
@@ -133,9 +131,9 @@ strong{font-weight:600;color:var(--ink-900)}
 
 .dots{display:flex;flex-direction:column;gap:16px}
 .dots>li,.dots ul>li{display:grid;grid-template-columns:18px minmax(0,1fr)}
-.dots>li::before{content:"·";color:var(--olive-500)}
+.dots li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--olive-600);margin-top:calc(.825em - 2.5px)}
 .dots ul{display:flex;flex-direction:column;gap:8px;margin-top:12px;font-size:1.0625rem;color:var(--ink-500)}
-.dots ul>li::before{content:"—";color:var(--ink-400)}
+.dots ul>li::before{width:4px;height:4px;margin-top:calc(.825em - 2px);background:var(--ink-300)}
 
 .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:48px}
 .card{display:flex;flex-direction:column;gap:12px;padding:48px;background:var(--white);border:1px solid var(--hairline);border-radius:24px;box-shadow:var(--shadow-xs);transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
@@ -249,9 +247,6 @@ strong{font-weight:600;color:var(--ink-900)}
 .js .unveil.in{animation:unveil 1.3s var(--ease) var(--d,0s) backwards}
 .js .unveil.in img{animation:settle 1.9s var(--ease) var(--d,0s) backwards}
 
-.eyebrow::before{transform-origin:left}
-.js .eyebrow:not(.in)::before{transform:scaleX(0)}
-.js .eyebrow.in::before{animation:draw 1s var(--ease) calc(var(--d,0s) + .2s) backwards}
 
 .js .grid-4 .pillar{position:relative;border-top-color:transparent}
 .js .grid-4 .pillar::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--ink-900);transform-origin:left}
