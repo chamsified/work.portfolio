@@ -166,7 +166,7 @@ strong{font-weight:600;color:var(--ink-900)}
 .ai-statement{margin:48px 0 64px}
 .ai-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:64px;border-bottom:1px solid var(--hairline)}
 .ai-list li{display:grid;grid-template-columns:18px minmax(0,1fr);padding:24px 0;border-top:1px solid var(--hairline)}
-.ai-list li::before{content:"·";color:var(--olive-500)}
+.ai-list li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--olive-600);margin-top:calc(.825em - 2.5px)}
 
 /* timeline */
 .journey{margin-top:24px}
@@ -272,7 +272,7 @@ strong{font-weight:600;color:var(--ink-900)}
 .ai-list li{transition:color var(--dur) var(--ease)}
 .ai-list li::before{transition:transform var(--dur) var(--ease)}
 .ai-list li:hover{color:var(--ink-900)}
-.ai-list li:hover::before{transform:scale(1.8)}
+.ai-list li:hover::before{transform:scale(1.4)}
 .tl-body{transition:transform var(--dur) var(--ease)}
 .tl:hover .tl-body{transform:translateX(6px)}
 @media (min-width:1081px){
@@ -443,7 +443,7 @@ strong{font-weight:600;color:var(--ink-900)}
   </div>
   <div class="row last">
     <div class="caption">Culture & community</div>
-    <div class="row-body"><p class="prose">I joined our first community team, trained and supported new hires, organized speakers on thought leadership, and helped champion celebrating our differences (a core pillar for how we operated) to drive cohesion and a positive workplace.</p></div>
+    <div class="row-body"><p class="prose">I joined our first community team, trained and supported new hires, organized speakers on thought leadership, and championed celebrating our differences (a core pillar for how we operated) to drive cohesion and a positive workplace.</p></div>
   </div>
 </section>
 
