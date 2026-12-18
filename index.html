@@ -33,6 +33,7 @@
     --gray-light: #B0B5B9;
     --line: #EDEFF0;
     --paper: #FFFFFF;
+    --btn-space: 28px; /* space above every button */
 
     --green-deep: #2E9457;
     --green-mid: #6FC98A;
@@ -206,7 +207,7 @@
   @keyframes chip-in { to { opacity: 1; transform: translateY(0); } }
   @keyframes dot-in { to { transform: scale(1); } }
 
-  .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 22px; }
+  .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: var(--btn-space); }
   .hero-note { font-size: 14px; color: var(--gray); line-height: 1.5; max-width: 260px; }
 
   .photo-frame {
@@ -233,7 +234,6 @@
   .pillar-title { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 18px; color: var(--ink); margin-bottom: 8px; }
   .pillar-desc { font-size: 13.5px; color: var(--body-text); line-height: 1.55; }
   .bet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 8px; }
-  .bet-title { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; color: var(--ink); margin-bottom: 8px; }
 
   /* STATS */
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); padding: 40px 0; border-bottom: 1px solid var(--line); gap: 8px; }
@@ -277,21 +277,15 @@
   .more > div { min-height: 0; overflow: hidden; opacity: 0; transition: opacity 0.6s ease; }
   .more.open { grid-template-rows: 1fr; }
   .more.open > div { opacity: 1; }
-  .more-inner { padding-top: 0; }
+  .more-inner { padding-top: 16px; }
+  .detail-text.before-more { margin-bottom: 0; }
   .callout {
     font-family: 'Montserrat', sans-serif; font-size: 17px; font-weight: 600; color: var(--ink);
     line-height: 1.55; border-left: 3px solid var(--green-deep); padding: 4px 0 4px 18px; margin: 4px 0 20px;
   }
-  .toggle {
-    display: inline-flex; align-items: center; gap: 8px; margin-top: 6px;
-    background: transparent; border: 1.5px solid var(--line); border-radius: 8px;
-    padding: 10px 18px; min-height: 44px; cursor: pointer;
-    font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; color: var(--ink);
-    transition: border-color 0.15s ease;
-  }
-  .toggle:hover { border-color: var(--green-mid); }
-  .toggle .glyph { color: var(--green-deep); transition: transform 0.3s ease; }
-  .toggle[aria-expanded="true"] .glyph { transform: rotate(180deg); }
+  .toggle { margin-top: var(--btn-space); cursor: pointer; }
+  .toggle .glyph { display: inline-block; transition: transform 0.3s ease; }
+  .toggle[aria-expanded="true"] .glyph { transform: scaleY(-1); }
 
   /* JOURNEY / TIMELINE */
   .journey { padding: 56px 0; border-bottom: 1px solid var(--line); }
@@ -342,14 +336,14 @@
   .cta-line em { font-style: normal; color: var(--green-deep); }
   .links { display: flex; gap: 16px; flex-wrap: wrap; }
   .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 122px; border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 28px; border-radius: 8px;
+    width: 360px; max-width: 100%;
     font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 700; text-decoration: none;
     transition: opacity 0.15s ease;
   }
   .btn:hover { opacity: 0.85; }
   .btn-primary { background: var(--green-deep); color: var(--paper); }
   .btn-secondary { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
-  .btn-compact { padding: 13px 28px; }
   .footer-note { font-size: 14px; color: var(--body-text); margin-top: 20px; }
 
   @media (max-width: 900px) {
@@ -370,7 +364,7 @@
     .bet-grid { grid-template-columns: 1fr; }
     .stamp-grid { grid-template-columns: 1fr; }
     .timeline { padding-left: 20px; }
-    .btn { padding: 13px 28px; width: 100%; }
+    .btn { width: 100%; }
     .hero-note { max-width: none; }
   }
 
@@ -443,7 +437,7 @@
           <strong>I love people.</strong> It's at the heart of how I collaborate, build meaningful relationships, and connect with customers beyond the&nbsp;data.
         </p>
         <div class="hero-cta hero-enter" style="animation-delay: 0.9s;">
-          <a class="btn btn-primary btn-compact" href="mailto:contact@chamsified.com">Get in touch &nearr;</a>
+          <a class="btn btn-primary" href="mailto:contact@chamsified.com">Get in touch &nearr;</a>
         </div>
       </div>
       <div class="hero-photo-col hero-enter" style="animation-delay: 0.35s;">
@@ -517,15 +511,15 @@
     <p class="detail-text stagger-item" style="--stagger-i:4"><i>To name a&nbsp;few:</i></p>
     <div class="bet-grid">
       <div class="pillar-card stagger-item" style="--stagger-i:5; background: var(--green-gradient);">
-        <div class="bet-title">The Channel&nbsp;Bet</div>
+        <div class="pillar-title">The Channel&nbsp;Bet</div>
         <div class="pillar-desc">Observed 60%+ of users engaging with the platform from mobile devices. Allocated budget to onboard transactional SMS, driving a 3x incremental lift in engagement over email&nbsp;alone.</div>
       </div>
       <div class="pillar-card stagger-item" style="--stagger-i:6; background: var(--coral-gradient);">
-        <div class="bet-title">The Resident Services&nbsp;Pivot</div>
+        <div class="pillar-title">The Resident Services&nbsp;Pivot</div>
         <div class="pillar-desc">Midway through scaling ancillary revenue, I saw the internal framing would create friction externally. Pitched leadership on a full repositioning, then built the GTM materials to support the&nbsp;shift.</div>
       </div>
       <div class="pillar-card stagger-item" style="--stagger-i:7; background: var(--teal-gradient);">
-        <div class="bet-title">The Case I Didn't&nbsp;Win</div>
+        <div class="pillar-title">The Case I Didn't&nbsp;Win</div>
         <div class="pillar-desc">Recommended against adding a third-party tool when our existing CRM already supported business needs. Was overruled, but I made sure the user experience never showed the&nbsp;seam.</div>
       </div>
     </div>
@@ -561,19 +555,19 @@
     <div class="section-label">How I Work</div>
     <div class="pillar-grid">
       <div class="pillar-card stagger-item" style="--stagger-i:0; background: var(--green-gradient);">
-        <div class="pillar-title" style="font-size: 17px;">Resourceful by nature</div>
+        <div class="pillar-title">Resourceful by nature</div>
         <div class="pillar-desc">Tight budgets, lean experiments. I find what's worth scaling before investing&nbsp;further.</div>
       </div>
       <div class="pillar-card stagger-item" style="--stagger-i:1; background: var(--coral-gradient);">
-        <div class="pillar-title" style="font-size: 17px;">Data-first, felt personal</div>
+        <div class="pillar-title">Data-first, felt personal</div>
         <div class="pillar-desc">Data shows me what's needed. I turn that into a strategy that feels&nbsp;personal.</div>
       </div>
       <div class="pillar-card stagger-item" style="--stagger-i:2; background: var(--teal-gradient);">
-        <div class="pillar-title" style="font-size: 17px;">Calm in ambiguity</div>
+        <div class="pillar-title">Calm in ambiguity</div>
         <div class="pillar-desc">No roadmap? I build my own, tied to the org's broader KPIs and&nbsp;goals.</div>
       </div>
       <div class="pillar-card stagger-item" style="--stagger-i:3; background: var(--green-gradient);">
-        <div class="pillar-title" style="font-size: 17px;">Cross-functional by design</div>
+        <div class="pillar-title">Cross-functional by design</div>
         <div class="pillar-desc">Engineering, product, compliance, leadership. I translate so nothing gets lost in the&nbsp;handoff.</div>
       </div>
     </div>
@@ -585,7 +579,7 @@
     <div class="philosophy stagger-item" style="--stagger-i:1">Empathy doesn't cost you&nbsp;excellence.</div>
 
     <div class="sub-label stagger-item" style="--stagger-i:2">Team</div>
-    <p class="detail-text stagger-item" style="--stagger-i:3">
+    <p class="detail-text before-more stagger-item" style="--stagger-i:3">
       At Better.com, I led a dual-function team of 10 spanning lifecycle/CRM strategy and content. I owned the architecture behind it: the processes, roadmaps, and analytics that kept the program healthy across Better's suite of tools. Each direct report managed their own supporting lifecycle program with real&nbsp;autonomy.
     </p>
     <div class="more" id="leadMore"><div><div class="more-inner">
@@ -594,7 +588,7 @@
       <p class="detail-text">I authored a comprehensive <strong>career progression framework</strong> for the lifecycle and CRM team, defining what growth looked like at every level. But what I'm proudest of isn't metrics or scores &mdash; it's relationships that outlast the org&nbsp;chart.</p>
       <p class="detail-text">Ask my former team about the&nbsp;👠.</p>
     </div></div></div>
-    <button class="toggle stagger-item" style="--stagger-i:4" id="leadToggle" aria-expanded="false" aria-controls="leadMore"><span>Show more</span><span class="glyph" aria-hidden="true">&darr;</span></button>
+    <button class="btn btn-secondary toggle stagger-item" style="--stagger-i:4" id="leadToggle" aria-expanded="false" aria-controls="leadMore"><span>Show more</span><span class="glyph" aria-hidden="true">&searr;</span></button>
 
     <div class="sub-label stagger-item" style="--stagger-i:5">Recognition</div>
     <ul class="detail-list">
