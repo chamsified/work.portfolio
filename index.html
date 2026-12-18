@@ -156,6 +156,8 @@
     .js .reveal, .js .stagger-item { opacity: 1; transform: none; transition: none; }
     .timeline::before { transform: none !important; }
     .hero-enter { opacity: 1; transform: none; animation: none; }
+    .hero-text .stages span { opacity: 1; transform: none; animation: none; }
+    .hero-text .stages span::before { transform: none; animation: none; }
     .blob-teal, .blob-coral { animation: none; }
     .tl-item.stagger-item, .reveal.in-view .tl-item.stagger-item { transform: none; }
     .more, .more > div { transition: none; }
@@ -188,9 +190,21 @@
 
   .stages { display: flex; flex-wrap: wrap; gap: 8px; max-width: 480px; margin-bottom: 18px; }
   .stages span {
+    display: inline-flex; align-items: center; gap: 9px;
     font-family: 'Montserrat', sans-serif; font-size: 13.5px; font-weight: 500; color: var(--ink);
-    padding: 7px 13px; border: 1.5px solid #D6EEDD; border-radius: 999px; line-height: 1.3; cursor: default;
+    padding: 7px 14px 7px 12px; background: #F1F7F3; border-radius: 999px; line-height: 1.3; cursor: default;
+    opacity: 0; transform: translateY(8px);
+    animation: chip-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: calc(0.75s + var(--i, 0) * 80ms);
   }
+  .stages span::before {
+    content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green-deep); flex: none;
+    transform: scale(0);
+    animation: dot-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    animation-delay: calc(1.05s + var(--i, 0) * 80ms);
+  }
+  @keyframes chip-in { to { opacity: 1; transform: translateY(0); } }
+  @keyframes dot-in { to { transform: scale(1); } }
 
   .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 22px; }
   .hero-note { font-size: 14px; color: var(--gray); line-height: 1.5; max-width: 260px; }
@@ -417,13 +431,13 @@
         <p class="pitch hero-enter" style="animation-delay: 0.62s;">
           I've strategized and built for every stage of a hard&nbsp;decision:
         </p>
-        <div class="stages hero-enter" style="animation-delay: 0.7s;">
-          <span>A cause worth funding</span>
-          <span>A consumer purchase</span>
-          <span>A packed conference floor</span>
-          <span>A subscription worth keeping</span>
-          <span>A home to finance</span>
-          <span>A lease to renew</span>
+        <div class="stages">
+          <span style="--i:0">A cause worth funding</span>
+          <span style="--i:1">A consumer purchase</span>
+          <span style="--i:2">A packed conference floor</span>
+          <span style="--i:3">A subscription worth keeping</span>
+          <span style="--i:4">A home to finance</span>
+          <span style="--i:5">A lease to renew</span>
         </div>
         <p class="pitch hero-enter" style="animation-delay: 0.8s;">
           <strong>I love people.</strong> It's why teams love working with me, and why I see customers as people, not data&nbsp;points.
