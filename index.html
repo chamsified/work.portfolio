@@ -246,6 +246,7 @@
   .win-feature { margin-top: 18px; border-radius: 14px; padding: 32px; display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 40px; align-items: center; }
   .win-feature + .win-grid { margin-top: 18px; }
   .win-feature-reverse { grid-template-columns: 280px minmax(0, 1fr); }
+  .win-feature:has(> .bar-compare) { grid-template-columns: minmax(0, 1fr) 340px; }
   .win-feature-reverse .email-frame { order: -1; transform: rotate(-1.5deg); }
   .win-feature-text .pillar-desc { margin-bottom: 16px; }
   .win-feature-text .win-result { margin-top: 0; }
@@ -284,6 +285,26 @@
   .win-compare .arrow { color: var(--gray-light); font-weight: 700; }
   .win-compare .to { font-size: 15px; font-weight: 800; color: var(--ink); }
 
+
+  /* bar comparisons + quiet cards + ops row */
+  .bar-compare { display: flex; flex-direction: column; gap: 16px; }
+  .bar-compare-sm { gap: 10px; margin-bottom: 16px; }
+  .bar-row { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+  .bar-label { font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 600; color: var(--gray); }
+  .bar-track { height: 14px; background: rgba(255,255,255,0.8); border-radius: 999px; overflow: hidden; }
+  .bar-compare-sm .bar-track { height: 10px; }
+  .bar-fill { display: block; height: 100%; border-radius: 999px; }
+  .bar-before { background: var(--gray-light); }
+  .bar-val { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 800; color: var(--ink); min-width: 64px; }
+  .bar-compare-sm .bar-val { font-size: 13px; }
+  .bet-grid-quiet .pillar-card { background: transparent; border: 1px solid var(--line); }
+  .bet-grid-quiet .pillar-title { font-size: 16px; }
+  .win-stack { display: flex; flex-direction: column; gap: 18px; }
+  .win-stack .win-card { flex: 1; }
+  .ops-row { display: grid; grid-template-columns: 1fr; gap: 16px; padding: 20px 22px; border: 1px solid var(--line); border-radius: 14px; }
+  .ops-item { display: flex; flex-direction: column; gap: 4px; }
+  .ops-num { font-family: 'Montserrat', sans-serif; font-size: 22px; font-weight: 800; color: var(--ink); line-height: 1.1; }
+  .ops-text { font-size: 13.5px; color: var(--body-text); line-height: 1.45; }
   .rapid { margin-top: 48px; border: 1px solid var(--line); border-radius: 20px; padding: 36px 32px; }
   .rapid-title { font-family: 'Montserrat', sans-serif; font-size: 22px; font-weight: 600; color: var(--ink); line-height: 1.35; margin-bottom: 12px; }
   .rapid-pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 24px 0 36px; }
@@ -418,6 +439,7 @@
     .win-feature { grid-template-columns: 1fr; padding: 26px 22px; gap: 28px; }
     .email-frame { max-width: 300px; justify-self: center; transform: none; }
     .win-feature-reverse { grid-template-columns: 1fr; }
+    .win-feature:has(> .bar-compare) { grid-template-columns: 1fr; }
     .win-feature-reverse .email-frame { order: 0; transform: none; }
     .moments { grid-template-columns: repeat(2, 1fr); gap: 36px 20px; }
   }
@@ -494,7 +516,7 @@
         <div class="tagline hero-enter" style="animation-delay: 0.3s;">Bringing the strategy, the heart, and the kind of energy that makes Mondays&nbsp;bearable.</div>
         <div class="greeting hero-enter" style="animation-delay: 0.42s;">Hi 👋, call me &ldquo;Chams&rdquo;&hellip;it may be a little easier for&nbsp;everyone.</div>
         <p class="pitch hero-enter" style="animation-delay: 0.52s;">
-          I'm a full-stack marketer who's led growth and retention from discovery through launch, at early-stage startups and recognizable consumer brands&nbsp;alike.
+          I'm a full-stack marketer with <strong>14+ years</strong> leading growth and retention from discovery through launch, at early-stage startups and recognizable consumer brands&nbsp;alike.
         </p>
         <p class="pitch hero-enter" style="animation-delay: 0.62s;">
           I've strategized and built for every stage of a hard&nbsp;decision:
@@ -554,21 +576,6 @@
     </div>
   </section>
 
-  <section class="stats reveal">
-    <div class="stat stagger-item" style="--stagger-i:0">
-      <span class="stat-num count" data-to="14" data-suffix="+">14+</span>
-      <span class="stat-label">years across prop-tech, fintech, and consumer&nbsp;brands</span>
-    </div>
-    <div class="stat stagger-item" style="--stagger-i:1">
-      <span class="stat-num count" data-to="85" data-suffix="%">85%</span>
-      <span class="stat-label">average household claim&nbsp;rates</span>
-    </div>
-    <div class="stat stagger-item" style="--stagger-i:2">
-      <span class="stat-num count" data-to="260" data-suffix="%">260%</span>
-      <span class="stat-label">growth in affiliate partners for a resident monetization&nbsp;program</span>
-    </div>
-  </section>
-
   <section class="narrative reveal" id="how-i-build">
     <div class="section-label">Driving Growth</div>
     <div class="sub-label stagger-item" style="--stagger-i:0">Approach</div>
@@ -577,46 +584,69 @@
       I joined as Renew's first marketing hire and established the function from the ground up: brand, lifecycle, product, and end-user marketing, across all audiences. I didn't just own campaigns, I sat in on product discovery, shaped feature direction, and created the go-to-market and enablement work that carried it into the world. And the core consumer marketing program never missed a&nbsp;beat.
     </p>
 
-    <div class="sub-label stagger-item" style="--stagger-i:3">Strategic calls</div>
-    <p class="detail-text stagger-item" style="--stagger-i:4"><i>To name a&nbsp;few:</i></p>
-    <div class="bet-grid">
-      <div class="pillar-card stagger-item" style="--stagger-i:5; background: var(--green-gradient);">
+    <div class="sub-label stagger-item" style="--stagger-i:3">Impact</div>
+
+    <div class="win-feature stagger-item" style="--stagger-i:4; background: var(--green-gradient);">
+      <div class="win-feature-text">
+        <span class="win-num" style="color: var(--green-deep);"><span class="count" data-to="42">42</span><small>days</small></span>
+        <div class="win-num-label">average renewal decision time, down from&nbsp;72</div>
+        <div class="pillar-title">Rebuilding renewals from a single&nbsp;email</div>
+        <div class="pillar-desc">Turned one looping email into a full lifecycle: long-tail notifications, behavioral retargeting, deadline alerts, and abandoned-cart&nbsp;workflows.</div>
+        <div class="win-facts"><span><b>85%</b> household claim rate</span><span><b>75%</b> activation rate</span></div>
+      </div>
+      <div class="bar-compare" role="img" aria-label="Average renewal decision time fell from 72 days to 42 days.">
+        <div class="bar-row"><span class="bar-label">Before</span><span class="bar-track"><span class="bar-fill bar-before" style="width: 100%;"></span></span><span class="bar-val">72 days</span></div>
+        <div class="bar-row"><span class="bar-label">After</span><span class="bar-track"><span class="bar-fill" style="width: 58.3%; background: var(--green-deep);"></span></span><span class="bar-val">42 days</span></div>
+      </div>
+    </div>
+
+    <div class="win-grid">
+      <div class="win-card stagger-item" style="--stagger-i:5; background: var(--teal-gradient);">
+        <span class="win-num count" style="color: var(--teal-deep);" data-to="12" data-suffix="%">12%</span>
+        <div class="win-num-label">average in-app click-through rate on resident&nbsp;offers</div>
+        <div class="pillar-title">Launching resident services</div>
+        <div class="pillar-desc">Built an ancillary revenue line from zero by expanding affiliate partners, and turned resident engagement into behavioral signals for Renew&rsquo;s resident&nbsp;intelligence.</div>
+        <div class="bar-compare bar-compare-sm" role="img" aria-label="12% click-through rate compared with a 1.8 to 2.5% industry benchmark.">
+          <div class="bar-row"><span class="bar-label">Benchmark</span><span class="bar-track"><span class="bar-fill bar-before" style="width: 20.8%;"></span></span><span class="bar-val">1.8&ndash;2.5%</span></div>
+          <div class="bar-row"><span class="bar-label">Renew</span><span class="bar-track"><span class="bar-fill" style="width: 100%; background: var(--teal-deep);"></span></span><span class="bar-val">12%</span></div>
+        </div>
+        <div class="win-facts"><span><b>260%</b> more affiliate partners</span><span><b>$0 &rarr; $12K</b> in 3 months</span></div>
+      </div>
+
+      <div class="win-stack">
+        <div class="win-card stagger-item" style="--stagger-i:6; background: var(--coral-gradient);">
+          <span class="win-num" style="color: var(--coral-deep);">+$<span class="count" data-to="30">30</span>K</span>
+          <div class="win-num-label">added to the sales&nbsp;pipeline</div>
+          <div class="pillar-title">Piloting a B2B referral&nbsp;program</div>
+          <div class="pillar-desc">Launched Renew&rsquo;s first referral program for partners. Even as a lean first version, it put $30K into the&nbsp;pipeline.</div>
+        </div>
+      <div class="ops-row stagger-item" style="--stagger-i:7">
+        <div class="ops-item"><span class="ops-num">$11K</span><span class="ops-text">cut from vendor contracts without cutting&nbsp;usage</span></div>
+        <div class="ops-item"><span class="ops-num">ROAS</span><span class="ops-text">scoring model showing leadership where paid spend was and wasn&rsquo;t&nbsp;working</span></div>
+        <div class="ops-item"><span class="ops-num">AP/AR</span><span class="ops-text">streamlined for new revenue&nbsp;lines</span></div>
+      </div>
+      </div>
+    </div>
+
+    <div class="sub-label stagger-item" style="--stagger-i:8">Strategic calls</div>
+    <p class="detail-text stagger-item" style="--stagger-i:9"><i>To name a&nbsp;few:</i></p>
+    <div class="bet-grid bet-grid-quiet">
+      <div class="pillar-card stagger-item" style="--stagger-i:10;">
         <div class="pillar-title">The Channel&nbsp;Bet</div>
         <div class="pillar-desc">Observed 60%+ of users engaging with the platform from mobile devices. Allocated budget to onboard transactional SMS, driving a 3x incremental lift in engagement over email&nbsp;alone.</div>
       </div>
-      <div class="pillar-card stagger-item" style="--stagger-i:6; background: var(--coral-gradient);">
+      <div class="pillar-card stagger-item" style="--stagger-i:11;">
         <div class="pillar-title">The Resident Services&nbsp;Pivot</div>
         <div class="pillar-desc">Midway through scaling ancillary revenue, I saw the internal framing would create friction externally. Pitched leadership on a full repositioning, then built the GTM materials to support the&nbsp;shift.</div>
       </div>
-      <div class="pillar-card stagger-item" style="--stagger-i:7; background: var(--teal-gradient);">
+      <div class="pillar-card stagger-item" style="--stagger-i:12;">
         <div class="pillar-title">The Case I Didn't&nbsp;Win</div>
         <div class="pillar-desc">Recommended against adding a third-party tool when our existing CRM already supported business needs. Was overruled, but I made sure the user experience never showed the&nbsp;seam.</div>
       </div>
     </div>
 
-    <div class="sub-label stagger-item" style="--stagger-i:8">Highlights</div>
-    <p class="detail-text stagger-item" style="--stagger-i:9">More things I'm proud&nbsp;of:</p>
-    <ul class="detail-list">
-      <li class="stagger-item" style="--stagger-i:10">Rebuilt the renewal communications program from a single looping email into a full&nbsp;lifecycle:
-        <ul class="detail-sublist">
-          <li>Long-tail notifications, behavioral retargeting, deadline alerts, and abandoned-cart&nbsp;workflows</li>
-          <li>Maintained <strong>85%</strong> household claim and <strong>75%</strong> activation rates, helping cut average renewal decision time from <strong>72 to 42&nbsp;days</strong></li>
-        </ul>
-      </li>
-      <li class="stagger-item" style="--stagger-i:11">Led the B2B referral program, driving an additional <strong>+$30K</strong> into the sales&nbsp;pipeline</li>
-      <li class="stagger-item" style="--stagger-i:12">Grew ancillary revenue by expanding affiliate partners <strong>260%</strong>, taking resident revenue from <strong>$0 to $12K</strong> in three months, with an average <strong>12%</strong> in-app click-through&nbsp;rate</li>
-      <li class="stagger-item" style="--stagger-i:13">Turned resident services and survey engagement into behavioral signals intended to feed Renew's evolving resident&nbsp;intelligence</li>
-      <li class="stagger-item" style="--stagger-i:14">Prioritized business&nbsp;impact:
-        <ul class="detail-sublist">
-          <li>Negotiated and reduced vendor contracts by <strong>$11K</strong> without cutting&nbsp;usage</li>
-          <li>Streamlined accounts payable and receivable for new revenue&nbsp;lines</li>
-          <li>Built a scoring model to evaluate ROAS across paid programs, flagging key findings to leadership on where spend was and wasn't&nbsp;working</li>
-        </ul>
-      </li>
-    </ul>
-
-    <div class="sub-label stagger-item" style="--stagger-i:15">Culture carrier</div>
-    <p class="detail-text stagger-item" style="--stagger-i:16">
+    <div class="sub-label stagger-item" style="--stagger-i:14">Culture carrier</div>
+    <p class="detail-text stagger-item" style="--stagger-i:15">
       I joined our first community team, trained and supported new hires, organized speakers on thought leadership, and championed celebrating our differences (a core pillar for how we operated) to drive cohesion and a positive&nbsp;workplace.
     </p>
   </section>
