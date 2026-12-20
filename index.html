@@ -236,7 +236,7 @@
   .bet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 8px; }
 
   /* STATS */
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); padding: 40px 0; border-bottom: 1px solid var(--line); gap: 8px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); padding: 40px 0; border-bottom: 1px solid var(--line); gap: 8px; }
   .stat { border-left: 3px solid var(--green-deep); padding-left: 16px; padding-right: 8px; }
   .stat-num { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: clamp(30px, 3.6vw, 38px); letter-spacing: -0.02em; color: var(--ink); display: block; line-height: 1.05; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
   .stat-label { font-size: 14px; color: var(--body-text); line-height: 1.4; }
@@ -412,7 +412,6 @@
 
   @media (max-width: 900px) {
     .pillar-grid { grid-template-columns: repeat(2, 1fr); }
-    .stats { grid-template-columns: repeat(2, 1fr); row-gap: 20px; }
     .bet-grid { grid-template-columns: 1fr 1fr; }
     .stamp-grid { grid-template-columns: repeat(2, 1fr); }
     .win-grid { grid-template-columns: 1fr; }
@@ -433,6 +432,7 @@
     .pillar-grid { grid-template-columns: 1fr; }
     .bet-grid { grid-template-columns: 1fr; }
     .stamp-grid { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr; row-gap: 20px; }
     .rapid { padding: 28px 20px; }
     .rapid-pillars { grid-template-columns: 1fr; }
     .moments { grid-template-columns: 1fr; }
@@ -560,14 +560,10 @@
       <span class="stat-label">years across prop-tech, fintech, and consumer&nbsp;brands</span>
     </div>
     <div class="stat stagger-item" style="--stagger-i:1">
-      <span class="stat-num count" data-to="4.4" data-dec="1" data-prefix="$" data-suffix="M">$4.4M</span>
-      <span class="stat-label">attributed net revenue from a refinance reactivation&nbsp;program</span>
-    </div>
-    <div class="stat stagger-item" style="--stagger-i:2">
       <span class="stat-num count" data-to="85" data-suffix="%">85%</span>
       <span class="stat-label">average household claim&nbsp;rates</span>
     </div>
-    <div class="stat stagger-item" style="--stagger-i:3">
+    <div class="stat stagger-item" style="--stagger-i:2">
       <span class="stat-num count" data-to="260" data-suffix="%">260%</span>
       <span class="stat-label">growth in affiliate partners for a resident monetization&nbsp;program</span>
     </div>
@@ -637,7 +633,7 @@
         <span class="win-num count" style="color: var(--teal-deep);" data-to="4.4" data-dec="1" data-prefix="$" data-suffix="M">$4.4M</span>
         <div class="win-num-label">attributed net funded loan&nbsp;revenue</div>
         <div class="pillar-title">Showing past customers what they could&nbsp;save</div>
-        <div class="pillar-desc">Our rate reactivation program (internally, &ldquo;Moneyness&rdquo;) found past borrowers and applicants who may now qualify to refinance their home at a lower rate. The email showcased semi-custom interest rates, and some variants even showed estimated monthly&nbsp;savings.</div>
+        <div class="pillar-desc">Our rate reactivation program found past borrowers and applicants who may now qualify to refinance their home at a lower rate. The email showcased semi-custom interest rates, and some variants even showed estimated monthly&nbsp;savings.</div>
         <div class="win-facts"><span><b>30+</b> campaigns</span><span><b>5</b> audiences</span></div>
         <div class="win-result"><span class="win-result-label" style="color: var(--teal-deep);">Result</span>Showing borrowers their estimated monthly savings became the program&rsquo;s strongest&nbsp;lever.</div>
       </div>
@@ -659,9 +655,9 @@
       <div class="win-card stagger-item" style="--stagger-i:4; background: var(--green-gradient);">
         <span class="win-num count" style="color: var(--green-deep);" data-to="28" data-suffix="%">28%</span>
         <div class="win-num-label">of survey respondents were close to making an&nbsp;offer</div>
-        <div class="pillar-title">Asking customers where they&nbsp;were</div>
-        <div class="pillar-desc">Thousands of pre-approved buyers had gone quiet. Instead of another promo, we sent a one-question survey: where are you in your home&nbsp;search?</div>
-        <div class="win-facts"><span><b>24K</b> buyers surveyed</span></div>
+        <div class="pillar-title">One question, a ready sales&nbsp;list</div>
+        <div class="pillar-desc">We wanted to learn where many pre-approved buyers were in their home search, and what would help them take the next&nbsp;step.</div>
+        <div class="win-facts"><span><b>5%</b> response rate</span></div>
         <div class="win-result"><span class="win-result-label" style="color: var(--green-deep);">Result</span>Gave Sales a ready priority list, and showed that most undecided buyers wanted help understanding what they could&nbsp;afford.</div>
       </div>
     </div>
@@ -690,11 +686,11 @@
     <div class="rapid stagger-item" style="--stagger-i:6">
       <div class="sub-label" style="margin-top: 0;">Rapid response</div>
       <div class="rapid-title">Turning market news into&nbsp;conversions.</div>
-      <p class="detail-text">When rates hit lows or regulations changed, accurate, legally reviewed messaging had to reach hundreds of thousands of borrowers fast. With Capital Markets and Legal, we turned it into a repeatable&nbsp;playbook.</p>
+      <p class="detail-text">When rates hit lows or regulations changed, accurate, legally reviewed messaging had to reach massive audiences,&nbsp;fast. We turned it into a repeatable&nbsp;playbook.</p>
       <div class="rapid-pillars">
         <div class="rapid-pillar"><strong>Speed</strong>Savings went live the same day the 2021 FHFA fee removal was&nbsp;announced.</div>
-        <div class="rapid-pillar"><strong>Compliance</strong>Built with Capital Markets and Legal so every rate claim held&nbsp;up.</div>
-        <div class="rapid-pillar"><strong>Scale</strong>Up to <b>455K</b> borrowers reached in a single&nbsp;send.</div>
+        <div class="rapid-pillar"><strong>Compliance</strong>Legally reviewed so every rate claim held&nbsp;up.</div>
+        <div class="rapid-pillar"><strong>Scale</strong>Leads, applicants, and past customers reached in a single&nbsp;send.</div>
       </div>
       <ol class="moments">
         <li class="moment">
@@ -709,7 +705,7 @@
           <div class="moment-event">Rates drop below 3%</div>
           <span class="win-num count" style="color: var(--coral-deep);" data-to="1.9" data-dec="1" data-suffix="x">1.9x</span>
           <div class="moment-label">more likely to&nbsp;apply</div>
-          <div class="moment-detail">430K borrowers reached in one&nbsp;send.</div>
+          <div class="moment-detail">Drove applications from every stage of the funnel, from new leads to past&nbsp;applicants.</div>
         </li>
         <li class="moment">
           <div class="moment-date">Sep 2020</div>
