@@ -250,13 +250,17 @@
   .win-feature-text .pillar-desc { margin-bottom: 16px; }
   .win-feature-text .win-result { margin-top: 0; }
   .email-frame { margin: 0; background: var(--paper); border-radius: 14px; overflow: hidden; border: 1px solid rgba(26,29,31,0.08); box-shadow: 0 18px 36px -18px rgba(31,29,31,0.28); transform: rotate(1.5deg); }
-  .email-meta { padding: 12px 14px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; }
-  .email-from { font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; color: var(--gray); }
-  .email-subject { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.35; }
-  .email-preheader { font-size: 12px; color: var(--gray); }
   .email-body { position: relative; max-height: 340px; overflow: hidden; }
   .email-body::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 56px; background: linear-gradient(to bottom, rgba(255,255,255,0), #fff); }
   .email-frame img { display: block; width: 100%; height: auto; }
+  .email-live { background: #fff; }
+  .el-hero { background: #278D71; color: #fff; padding: 18px 20px 14px; font-family: Helvetica, Arial, sans-serif; }
+  .el-logo { font-weight: 700; font-size: 12px; letter-spacing: -0.01em; margin-bottom: 40px; }
+  .el-title { font-size: 17px; line-height: 1.25; font-weight: 500; margin-bottom: 10px; }
+  .el-body { font-size: 10px; line-height: 1.4; margin-bottom: 14px; opacity: 0.95; }
+  .el-btn { display: inline-block; background: #000; color: #fff; font-size: 9px; font-weight: 600; padding: 8px 26px; }
+  .el-gif { display: block; width: 100%; height: auto; }
+
   .win-card { border-radius: 14px; padding: 26px 22px 24px; display: flex; flex-direction: column; }
   .win-num {
     font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: clamp(42px, 5vw, 56px);
@@ -630,19 +634,14 @@
 
     <div class="win-feature win-feature-reverse stagger-item" style="--stagger-i:2; background: var(--teal-gradient);">
       <div class="win-feature-text">
-        <span class="win-num count" style="color: var(--teal-deep);" data-to="140" data-suffix="%">140%</span>
-        <div class="win-num-label">more applications from past customers when a loan consultant followed&nbsp;up</div>
+        <span class="win-num count" style="color: var(--teal-deep);" data-to="4.4" data-dec="1" data-prefix="$" data-suffix="M">$4.4M</span>
+        <div class="win-num-label">attributed net funded loan&nbsp;revenue</div>
         <div class="pillar-title">Showing past customers what they could&nbsp;save</div>
         <div class="pillar-desc">Our rate reactivation program (internally, &ldquo;Moneyness&rdquo;) found past borrowers and applicants who may now qualify to refinance their home at a lower rate. The email showcased semi-custom interest rates, and some variants even showed estimated monthly&nbsp;savings.</div>
         <div class="win-facts"><span><b>30+</b> campaigns</span><span><b>5</b> audiences</span></div>
-        <div class="win-result"><span class="win-result-label" style="color: var(--teal-deep);">Result</span><strong>$4.4M</strong> in attributed net funded loan&nbsp;revenue.</div>
+        <div class="win-result"><span class="win-result-label" style="color: var(--teal-deep);">Result</span>Showing borrowers their estimated monthly savings became the program&rsquo;s strongest&nbsp;lever.</div>
       </div>
       <figure class="email-frame">
-        <div class="email-meta">
-          <span class="email-from">Better.com</span>
-          <span class="email-subject">You could save $[savings]/mo at [your&nbsp;rate]</span>
-          <span class="email-preheader">Rate personalized for each borrower</span>
-        </div>
         <div class="email-body"><img src="assets/moneyness-email.jpg" width="600" height="835" loading="lazy" alt="Rate reactivation email: a dark purple header reading Want to save $363.23 a month?, showing a personalized refinance rate and a Start your refi button, with a house illustration."></div>
       </figure>
     </div>
@@ -676,12 +675,15 @@
         <div class="win-result"><span class="win-result-label" style="color: var(--coral-deep);">Result</span>Leading with the offer more than doubled the lift of leading with education (+8%), at 99%&nbsp;confidence.</div>
       </div>
       <figure class="email-frame">
-        <div class="email-meta">
-          <span class="email-from">Better.com</span>
-          <span class="email-subject">Refinance your home for the holidays and pay $0&nbsp;upfront</span>
-          <span class="email-preheader">See if you qualify today</span>
+        <div class="email-live" role="img" aria-label="Holiday campaign email: a green header reading Roll into the new year with no upfront closing costs, with a Get started button, above an animation of white circles rolling across a wave.">
+          <div class="el-hero">
+            <div class="el-logo" aria-hidden="true">better.com</div>
+            <div class="el-title">Roll into the new year with no upfront closing costs</div>
+            <div class="el-body">Refinancing this season? Try rolling in your closing costs. You could pay $0 upfront and still save every month.</div>
+            <span class="el-btn" aria-hidden="true">Get started</span>
+          </div>
+          <img class="el-gif" src="assets/rolling-animation.gif" width="600" height="300" alt="" onerror="this.onerror=null;this.src='https://media.better.com/email/holiday/rolling-animation.gif'">
         </div>
-        <div class="email-body"><img src="assets/holiday-email.jpg" width="599" height="1178" loading="lazy" alt="Holiday campaign email: a green header reading Roll into the new year with no upfront closing costs, with a Get started button, followed by a short guide to rolled-in refinancing."></div>
       </figure>
     </div>
 
