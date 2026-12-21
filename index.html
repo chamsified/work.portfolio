@@ -450,7 +450,9 @@
     .hero-grid { flex-direction: column; }
     .hero-photo-col { width: 60%; align-self: center; order: -1; }
   }
-  @media (max-width: 350px) { .topnav a { font-size: 12px; } }
+  /* phones: hide Contact so the other links fit; Get in touch is in the hero and footer */
+  @media (max-width: 480px) { .topnav .nav-contact { display: none; } }
+  @media (max-width: 370px) { .topnav a { font-size: 12px; } }
   @media (max-width: 640px) {
     .wrap { padding: 0 20px; }
     .topnav-inner { padding: 0 20px; gap: 8px; justify-content: space-between; }
@@ -504,7 +506,8 @@
     <a href="#experience">Experience</a>
     <a href="#how-i-lead">How I Lead</a>
     <a href="#how-i-use-ai">AI</a>
-    <a href="#contact">Contact</a>
+    <a href="#human-side">Human Side</a>
+    <a href="#contact" class="nav-contact">Contact</a>
   </div>
 </nav>
 
@@ -894,10 +897,10 @@
     }
 
     var navLinks = document.querySelectorAll('.topnav a');
-    // Which menu link lights up for each part of the page (sections not in the menu light up none)
+    // Which menu link lights up for each part of the page
     var navMap = [
       ['results', '#results'], ['results-better', '#results'], ['experience', '#experience'],
-      ['how-i-lead', '#how-i-lead'], ['how-i-use-ai', '#how-i-use-ai'], ['human-side', ''], ['contact', '#contact']
+      ['how-i-lead', '#how-i-lead'], ['how-i-use-ai', '#how-i-use-ai'], ['human-side', '#human-side'], ['contact', '#contact']
     ];
 
     function onScroll() {
