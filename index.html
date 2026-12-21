@@ -42,21 +42,26 @@
     --paper: #FFFFFF;
     --btn-space: 28px; /* space above every button */
 
-    --green-deep: #2E9457;
+    --green-deep: #267F49;
     --green-mid: #6FC98A;
     --green-pale: #EAF8EE;
 
     --coral-deep: #E85A3C;
+    --coral-text: #C2432A; /* small coral text only */
     --coral-mid: #FF9478;
     --coral-pale: #FFEFEA;
 
-    --teal-deep: #2C8F8F;
+    --teal-deep: #237575;
     --teal-mid: #5FC5C5;
     --teal-pale: #E8F7F7;
 
     --green-gradient: linear-gradient(135deg, rgba(234,248,238,0.28) 0%, rgba(201,237,211,0.28) 100%);
     --coral-gradient: linear-gradient(135deg, rgba(255,239,234,0.28) 0%, rgba(255,217,204,0.28) 100%);
-    --teal-gradient: linear-gradient(135deg, rgba(232,247,247,0.28) 0%, rgba(197,236,236,0.28) 100%);
+    --teal-gradient: linear-gradient(135deg, rgba(232,247,247,0.28) 0%, rgba(197,236,236,0.42) 100%);
+
+    /* deeper tints, for the one lead card in each results section */
+    --green-lead: linear-gradient(135deg, #EFF9F2 0%, #CDEBD7 100%);
+    --teal-lead: linear-gradient(135deg, #EDF9F9 0%, #CBEAEA 100%);
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -89,7 +94,8 @@
     border-bottom: 2px solid transparent;
     transition: color 0.15s ease, border-color 0.15s ease;
   }
-  .topnav a:hover, .topnav a.active { color: var(--ink); border-bottom-color: var(--green-deep); }
+  .topnav a:hover { color: var(--ink); }
+  .topnav a.active { color: var(--ink); border-bottom-color: var(--green-deep); }
 
   .js .reveal {
     opacity: 0; transform: translateY(36px);
@@ -168,7 +174,6 @@
     .hero-text .stages span::before { transform: none; animation: none; }
     .blob-teal, .blob-coral { animation: none; }
     .tl-item.stagger-item, .reveal.in-view .tl-item.stagger-item { transform: none; }
-    .more, .more > div { transition: none; }
   }
 
   /* HERO */
@@ -215,6 +220,8 @@
   @keyframes dot-in { to { transform: scale(1); } }
 
   .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: var(--btn-space); }
+  .hero-cta { max-width: 480px; }
+  .hero-cta .btn { flex: 1 1 200px; width: auto; }
   .hero-note { font-size: 14px; color: var(--gray); line-height: 1.5; max-width: 260px; }
 
   .photo-frame {
@@ -227,15 +234,14 @@
   /* PILLARS / TOOLKIT */
   .pillars { padding: 56px 0; border-bottom: 1px solid var(--line); }
   .section-label {
-    font-family: 'Montserrat', sans-serif; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--gray); font-weight: 600; margin-bottom: 28px;
+    font-family: 'Montserrat', sans-serif; font-size: clamp(26px, 3.4vw, 32px); font-weight: 600;
+    letter-spacing: -0.01em; line-height: 1.2; color: var(--ink); margin-bottom: 24px;
   }
+  .section-label:has(+ .philosophy) { margin-bottom: 8px; }
   .sub-label {
     font-family: 'Montserrat', sans-serif; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
     color: var(--green-deep); font-weight: 600; margin: 40px 0 12px;
   }
-  .section-label + .sub-label { margin-top: 0; }
-  .pillar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
   .pillar-card { border-radius: 14px; padding: 22px 20px; }
   .pillar-num { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
   .pillar-title { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 18px; color: var(--ink); margin-bottom: 8px; }
@@ -252,6 +258,7 @@
   .win-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 8px; }
   .win-feature { margin-top: 18px; border-radius: 14px; padding: 32px; display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 40px; align-items: center; }
   .win-feature + .win-grid { margin-top: 18px; }
+  .win-feature .win-facts:last-child { margin-bottom: 0; }
   .win-feature-reverse { grid-template-columns: 280px minmax(0, 1fr); }
   .win-feature:has(> .bar-compare) { grid-template-columns: minmax(0, 1fr) 340px; }
   .win-feature-reverse .email-frame { order: -1; transform: rotate(-1.5deg); }
@@ -274,6 +281,7 @@
     font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: clamp(42px, 5vw, 56px);
     line-height: 1; letter-spacing: -0.03em; display: block; font-variant-numeric: tabular-nums;
   }
+  .win-num-sm { font-size: clamp(30px, 3.4vw, 38px); }
   .win-num small { font-size: 0.42em; font-weight: 700; letter-spacing: 0; margin-left: 2px; }
   .win-num-label { font-family: 'Montserrat', sans-serif; font-size: 13.5px; font-weight: 600; color: var(--ink); line-height: 1.35; margin: 10px 0 18px; }
   .win-card .pillar-title { margin-bottom: 8px; }
@@ -306,12 +314,11 @@
   .bar-compare-sm .bar-val { font-size: 13px; }
   .bet-grid-quiet .pillar-card { background: transparent; border: 1px solid var(--line); }
   .bet-grid-quiet .pillar-title { font-size: 16px; }
-  .win-stack { display: flex; flex-direction: column; gap: 18px; }
-  .win-stack .win-card { flex: 1; }
-  .ops-row { display: grid; grid-template-columns: 1fr; gap: 16px; padding: 20px 22px; border: 1px solid var(--line); border-radius: 14px; }
-  .ops-item { display: flex; flex-direction: column; gap: 4px; }
-  .ops-num { font-family: 'Montserrat', sans-serif; font-size: 22px; font-weight: 800; color: var(--ink); line-height: 1.1; }
-  .ops-text { font-size: 13.5px; color: var(--body-text); line-height: 1.45; }
+  .also-card { border: 1px solid var(--line); }
+  .also-list { list-style: none; }
+  .also-list li { font-size: 13.5px; color: var(--body-text); line-height: 1.5; padding: 10px 0; border-top: 1px solid var(--line); }
+  .also-list li:first-child { border-top: 0; padding-top: 4px; }
+  .also-list li:last-child { padding-bottom: 0; }
   .rapid { margin-top: 48px; border: 1px solid var(--line); border-radius: 20px; padding: 36px 32px; }
   .rapid-title { font-family: 'Montserrat', sans-serif; font-size: 22px; font-weight: 600; color: var(--ink); line-height: 1.35; margin-bottom: 12px; }
   .rapid-pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 24px 0 36px; }
@@ -329,15 +336,15 @@
   .moment:nth-child(3)::before { border-color: var(--teal-deep); }
   .moment-date { font-family: 'Montserrat', sans-serif; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; color: var(--gray); }
   .moment-event { font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 600; color: var(--ink); margin: 4px 0 12px; line-height: 1.35; }
-  .moment .win-num { font-size: clamp(36px, 4vw, 46px); }
+  .moment .win-num { font-size: 30px; }
   .moment-label { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.35; margin: 8px 0 8px; }
   .moment-detail { font-size: 13.5px; color: var(--body-text); line-height: 1.5; }
 
   /* NARRATIVE SECTIONS */
   .narrative { padding: 56px 0; border-bottom: 1px solid var(--line); }
   .philosophy {
-    font-family: 'Montserrat', sans-serif; font-size: 22px; font-weight: 600;
-    color: var(--ink); line-height: 1.4; margin-bottom: 22px;
+    font-family: 'Montserrat', sans-serif; font-size: 18px; font-weight: 500;
+    color: var(--green-deep); line-height: 1.4; margin-bottom: 22px;
   }
   .detail-text { font-size: 15.5px; color: var(--body-text); line-height: 1.7; margin-bottom: 16px; }
   .detail-text:last-child { margin-bottom: 0; }
@@ -364,20 +371,10 @@
   }
   .closing-line { font-family: 'Montserrat', sans-serif; font-size: 15.5px; color: var(--ink); font-weight: 700; line-height: 1.6; }
 
-  /* SHOW MORE (How I Lead) */
-  .more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
-  .more > div { min-height: 0; overflow: hidden; opacity: 0; transition: opacity 0.6s ease; }
-  .more.open { grid-template-rows: 1fr; }
-  .more.open > div { opacity: 1; }
-  .more-inner { padding-top: 16px; }
-  .detail-text.before-more { margin-bottom: 0; }
   .callout {
     font-family: 'Montserrat', sans-serif; font-size: 17px; font-weight: 600; color: var(--ink);
     line-height: 1.55; border-left: 3px solid var(--green-deep); padding: 4px 0 4px 18px; margin: 4px 0 20px;
   }
-  .toggle { margin-top: var(--btn-space); cursor: pointer; }
-  .toggle .glyph { display: inline-block; transition: transform 0.3s ease; }
-  .toggle[aria-expanded="true"] .glyph { transform: scaleY(-1); }
 
   /* JOURNEY / TIMELINE */
   .journey { padding: 56px 0; border-bottom: 1px solid var(--line); }
@@ -435,16 +432,15 @@
   }
   .btn:hover { opacity: 0.85; }
   .btn-primary { background: var(--green-deep); color: var(--paper); }
-  .btn-secondary { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+  .btn-secondary { background: transparent; color: var(--ink); border: 1.5px solid #8A9196; }
   .footer-note { font-size: 14px; color: var(--body-text); margin-top: 20px; }
 
   @media (max-width: 900px) {
-    .pillar-grid { grid-template-columns: repeat(2, 1fr); }
     .bet-grid { grid-template-columns: 1fr 1fr; }
     .stamp-grid { grid-template-columns: repeat(2, 1fr); }
     .win-grid { grid-template-columns: 1fr; }
     .win-feature { grid-template-columns: 1fr; padding: 26px 22px; gap: 28px; }
-    .email-frame { max-width: 300px; justify-self: center; transform: none; }
+    .email-frame { width: 100%; max-width: 300px; justify-self: center; transform: none; }
     .win-feature-reverse { grid-template-columns: 1fr; }
     .win-feature:has(> .bar-compare) { grid-template-columns: 1fr; }
     .win-feature-reverse .email-frame { order: 0; transform: none; }
@@ -454,19 +450,22 @@
     .hero-grid { flex-direction: column; }
     .hero-photo-col { width: 60%; align-self: center; order: -1; }
   }
+  @media (max-width: 350px) { .topnav a { font-size: 12px; } }
   @media (max-width: 640px) {
     .wrap { padding: 0 20px; }
-    .topnav-inner { padding: 0 20px; }
+    .topnav-inner { padding: 0 20px; gap: 8px; justify-content: space-between; }
+    .topnav a { padding: 16px 0; }
     header { padding: 48px 0 40px; }
-    .pillar-grid { grid-template-columns: 1fr; }
     .bet-grid { grid-template-columns: 1fr; }
-    .stamp-grid { grid-template-columns: 1fr; }
+    .stamp-grid { gap: 12px; }
+    .stamp { padding: 14px; }
     .stats { grid-template-columns: 1fr; row-gap: 20px; }
     .rapid { padding: 28px 20px; }
     .rapid-pillars { grid-template-columns: 1fr; }
     .moments { grid-template-columns: 1fr; }
     .timeline { padding-left: 20px; }
     .btn { width: 100%; }
+    .hero-cta .btn { flex: 1 1 100%; }
     .hero-note { max-width: none; }
   }
 
@@ -499,15 +498,12 @@
 </head>
 <body>
 
-<nav class="topnav">
+<nav class="topnav" aria-label="Page sections">
   <div class="topnav-inner">
-    <a href="#how-i-build">Driving Growth</a>
     <a href="#results">Results</a>
-    <a href="#how-i-work">How I Work</a>
+    <a href="#experience">Experience</a>
     <a href="#how-i-lead">How I Lead</a>
     <a href="#how-i-use-ai">AI</a>
-    <a href="#short-version">Experience</a>
-    <a href="#human-side">Human Side</a>
     <a href="#contact">Contact</a>
   </div>
 </nav>
@@ -540,6 +536,7 @@
         </p>
         <div class="hero-cta hero-enter" style="animation-delay: 0.9s;">
           <a class="btn btn-primary" href="mailto:contact@chamsified.com">Get in touch &nearr;</a>
+          <a class="btn btn-secondary" href="https://www.linkedin.com/in/chamaridesilva/" target="_blank" rel="noopener">LinkedIn &nearr;</a>
         </div>
       </div>
       <div class="hero-photo-col hero-enter" style="animation-delay: 0.35s;">
@@ -556,21 +553,18 @@
     </div>
   </header>
 
-  <section class="narrative reveal" id="how-i-build">
-    <div class="section-label">Driving Growth</div>
-    <div class="sub-label stagger-item" style="--stagger-i:0">Approach</div>
-    <div class="philosophy stagger-item" style="--stagger-i:1">Give me zero and a&nbsp;deadline.</div>
+  <section class="narrative reveal" id="results">
+    <h2 class="section-label">Results at Renew</h2>
+    <p class="philosophy stagger-item" style="--stagger-i:1">Give me zero and a&nbsp;deadline.</p>
     <p class="detail-text stagger-item" style="--stagger-i:2">
       I joined as Renew's first marketing hire and established the function from the ground up: brand, lifecycle, product, and end-user marketing, across all audiences. I didn't just own campaigns, I sat in on product discovery, shaped feature direction, and created the go-to-market and enablement work that carried it into the world. And the core consumer marketing program never missed a&nbsp;beat.
     </p>
 
-    <div class="sub-label stagger-item" style="--stagger-i:3">Impact</div>
-
-    <div class="win-feature stagger-item" style="--stagger-i:4; background: var(--green-gradient);">
+    <div class="win-feature stagger-item" style="--stagger-i:4; background: var(--green-lead);">
       <div class="win-feature-text">
         <span class="win-num" style="color: var(--green-deep);"><span class="count" data-to="42">42</span><small>days</small></span>
         <div class="win-num-label">average renewal decision time, down from&nbsp;72</div>
-        <div class="pillar-title">Rebuilding renewals from a single&nbsp;email</div>
+        <h3 class="pillar-title">Rebuilding renewals from a single&nbsp;email</h3>
         <div class="pillar-desc">Turned one looping email into a full lifecycle: long-tail notifications, behavioral retargeting, deadline alerts, and abandoned-cart&nbsp;workflows.</div>
         <div class="win-facts"><span><b>85%</b> household claim rate</span><span><b>75%</b> activation rate</span></div>
       </div>
@@ -580,69 +574,72 @@
       </div>
     </div>
 
-    <div class="win-grid">
-      <div class="win-card stagger-item" style="--stagger-i:5; background: var(--teal-gradient);">
-        <span class="win-num count" style="color: var(--teal-deep);" data-to="12" data-suffix="%">12%</span>
+    <div class="win-feature stagger-item" style="--stagger-i:5; background: var(--teal-gradient);">
+      <div class="win-feature-text">
+        <span class="win-num win-num-sm count" style="color: var(--teal-deep);" data-to="12" data-suffix="%">12%</span>
         <div class="win-num-label">average in-app click-through rate on resident&nbsp;offers</div>
-        <div class="pillar-title">Launching resident services</div>
+        <h3 class="pillar-title">Launching resident services</h3>
         <div class="pillar-desc">Built an ancillary revenue line from zero by expanding affiliate partners, and turned resident engagement into behavioral signals for Renew&rsquo;s resident&nbsp;intelligence.</div>
-        <div class="bar-compare bar-compare-sm" role="img" aria-label="12% click-through rate compared with a 1.8 to 2.5% industry benchmark.">
-          <div class="bar-row"><span class="bar-label">Benchmark</span><span class="bar-track"><span class="bar-fill bar-before" style="width: 20.8%;"></span></span><span class="bar-val">1.8&ndash;2.5%</span></div>
-          <div class="bar-row"><span class="bar-label">Renew</span><span class="bar-track"><span class="bar-fill" style="width: 100%; background: var(--teal-deep);"></span></span><span class="bar-val">12%</span></div>
-        </div>
         <div class="win-facts"><span><b>260%</b> more affiliate partners</span><span><b>$0 &rarr; $12K</b> in 3 months</span></div>
       </div>
-
-      <div class="win-stack">
-        <div class="win-card stagger-item" style="--stagger-i:6; background: var(--coral-gradient);">
-          <span class="win-num" style="color: var(--coral-deep);">+$<span class="count" data-to="30">30</span>K</span>
-          <div class="win-num-label">added to the sales&nbsp;pipeline</div>
-          <div class="pillar-title">Piloting a B2B referral&nbsp;program</div>
-          <div class="pillar-desc">Launched Renew&rsquo;s first referral program for partners. Even as a lean first version, it put $30K into the&nbsp;pipeline.</div>
-        </div>
-      <div class="ops-row stagger-item" style="--stagger-i:7">
-        <div class="ops-item"><span class="ops-num">$11K</span><span class="ops-text">cut from vendor contracts without cutting&nbsp;usage</span></div>
-        <div class="ops-item"><span class="ops-num">ROAS</span><span class="ops-text">scoring model showing leadership where paid spend was and wasn&rsquo;t&nbsp;working</span></div>
-        <div class="ops-item"><span class="ops-num">AP/AR</span><span class="ops-text">streamlined for new revenue&nbsp;lines</span></div>
-      </div>
+      <div class="bar-compare" role="img" aria-label="12% click-through rate compared with a 1.8 to 2.5% industry benchmark.">
+        <div class="bar-row"><span class="bar-label">Benchmark</span><span class="bar-track"><span class="bar-fill bar-before" style="width: 20.8%;"></span></span><span class="bar-val">1.8&ndash;2.5%</span></div>
+        <div class="bar-row"><span class="bar-label">Renew</span><span class="bar-track"><span class="bar-fill" style="width: 100%; background: var(--teal-deep);"></span></span><span class="bar-val">12%</span></div>
       </div>
     </div>
 
-    <div class="sub-label stagger-item" style="--stagger-i:8">Strategic calls</div>
+    <div class="win-grid">
+      <div class="win-card stagger-item" style="--stagger-i:6; background: var(--coral-gradient);">
+        <span class="win-num win-num-sm" style="color: var(--coral-deep);">+$<span class="count" data-to="30">30</span>K</span>
+        <div class="win-num-label">added to the sales&nbsp;pipeline</div>
+        <h3 class="pillar-title">Piloting a B2B referral&nbsp;program</h3>
+        <div class="pillar-desc">Launched Renew&rsquo;s first referral program for partners. Even as a lean first version, it put $30K into the&nbsp;pipeline.</div>
+      </div>
+      <div class="win-card also-card stagger-item" style="--stagger-i:7">
+        <h3 class="pillar-title">Also at Renew</h3>
+        <ul class="also-list">
+          <li>Cut $11K from vendor contracts without cutting&nbsp;usage</li>
+          <li>Built a ROAS scoring model showing leadership where paid spend was and wasn&rsquo;t&nbsp;working</li>
+          <li>Streamlined AP/AR for new revenue&nbsp;lines</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub-label stagger-item" style="--stagger-i:8">Strategic calls</h3>
     <p class="detail-text stagger-item" style="--stagger-i:9"><i>To name a&nbsp;few:</i></p>
     <div class="bet-grid bet-grid-quiet">
       <div class="pillar-card stagger-item" style="--stagger-i:10;">
-        <div class="pillar-title">The Channel&nbsp;Bet</div>
+        <h4 class="pillar-title">The Channel&nbsp;Bet</h4>
         <div class="pillar-desc">Observed 60%+ of users engaging with the platform from mobile devices. Allocated budget to onboard transactional SMS, driving a 3x incremental lift in engagement over email&nbsp;alone.</div>
       </div>
       <div class="pillar-card stagger-item" style="--stagger-i:11;">
-        <div class="pillar-title">The Resident Services&nbsp;Pivot</div>
+        <h4 class="pillar-title">The Resident Services&nbsp;Pivot</h4>
         <div class="pillar-desc">Midway through scaling ancillary revenue, I saw the internal framing would create friction externally. Pitched leadership on a full repositioning, then built the GTM materials to support the&nbsp;shift.</div>
       </div>
       <div class="pillar-card stagger-item" style="--stagger-i:12;">
-        <div class="pillar-title">The Case I Didn't&nbsp;Win</div>
+        <h4 class="pillar-title">The Case I Didn't&nbsp;Win</h4>
         <div class="pillar-desc">Recommended against adding a third-party tool when our existing CRM already supported business needs. Was overruled, but I made sure the user experience never showed the&nbsp;seam.</div>
       </div>
     </div>
 
-    <div class="sub-label stagger-item" style="--stagger-i:14">Culture carrier</div>
+    <h3 class="sub-label stagger-item" style="--stagger-i:14">Culture carrier</h3>
     <p class="detail-text stagger-item" style="--stagger-i:15">
       I joined our first community team, trained and supported new hires, organized speakers on thought leadership, and championed celebrating our differences (a core pillar for how we operated) to drive cohesion and a positive&nbsp;workplace.
     </p>
   </section>
 
-  <section class="narrative reveal" id="results">
-    <div class="section-label">Proving What Works at Better</div>
-    <div class="philosophy stagger-item" style="--stagger-i:0">Measured against a holdout, not a&nbsp;hunch.</div>
+  <section class="narrative reveal" id="results-better">
+    <h2 class="section-label">Results at Better</h2>
+    <p class="philosophy stagger-item" style="--stagger-i:0">Tested, not&nbsp;guessed.</p>
     <p class="detail-text stagger-item" style="--stagger-i:1">
       Most of our campaigns ran against a holdout, so we knew what email actually caused, not just what it touched. A few results that changed how we&nbsp;worked:
     </p>
 
-    <div class="win-feature win-feature-reverse stagger-item" style="--stagger-i:2; background: var(--teal-gradient);">
+    <div class="win-feature win-feature-reverse stagger-item" style="--stagger-i:2; background: var(--teal-lead);">
       <div class="win-feature-text">
         <span class="win-num count" style="color: var(--teal-deep);" data-to="4.4" data-dec="1" data-prefix="$" data-suffix="M">$4.4M</span>
         <div class="win-num-label">attributed net funded loan&nbsp;revenue</div>
-        <div class="pillar-title">Showing past customers what they could&nbsp;save</div>
+        <h3 class="pillar-title">Showing past customers what they could&nbsp;save</h3>
         <div class="pillar-desc">Our rate reactivation program found past borrowers and applicants who may now qualify to refinance their home at a lower rate. The email showcased semi-custom interest rates, and some variants even showed estimated monthly&nbsp;savings.</div>
         <div class="win-facts"><span><b>30+</b> campaigns</span><span><b>5</b> audiences</span></div>
         <div class="win-result"><span class="win-result-label" style="color: var(--teal-deep);">Result</span>Showing borrowers their estimated monthly savings became the program&rsquo;s strongest&nbsp;lever.</div>
@@ -654,18 +651,18 @@
 
     <div class="win-grid">
       <div class="win-card stagger-item" style="--stagger-i:3; background: var(--teal-gradient);">
-        <span class="win-num" style="color: var(--teal-deep);"><span class="count" data-to="14">14</span><small>of 26</small></span>
+        <span class="win-num win-num-sm" style="color: var(--teal-deep);"><span class="count" data-to="14">14</span><small>of 26</small></span>
         <div class="win-num-label">discount offers weren&rsquo;t ROI&nbsp;positive</div>
-        <div class="pillar-title">Knowing when not to&nbsp;discount</div>
+        <h3 class="pillar-title">Knowing when not to&nbsp;discount</h3>
         <div class="pillar-desc">Discounts were the go-to lever for volume. I built an ROI model to test each one. They moved applications through the pipeline, but many went to borrowers who would have converted without a&nbsp;concession.</div>
         <div class="win-facts"><span><b>5</b> audiences tested</span></div>
         <div class="win-result"><span class="win-result-label" style="color: var(--teal-deep);">Result</span>The analysis pinpointed the two audiences where an offer was most likely to be ROI&nbsp;positive.</div>
       </div>
 
       <div class="win-card stagger-item" style="--stagger-i:4; background: var(--green-gradient);">
-        <span class="win-num count" style="color: var(--green-deep);" data-to="28" data-suffix="%">28%</span>
+        <span class="win-num win-num-sm count" style="color: var(--green-deep);" data-to="28" data-suffix="%">28%</span>
         <div class="win-num-label">of survey respondents were close to making an&nbsp;offer</div>
-        <div class="pillar-title">One question, a ready sales&nbsp;list</div>
+        <h3 class="pillar-title">One question, a ready sales&nbsp;list</h3>
         <div class="pillar-desc">We wanted to learn where many pre-approved buyers were in their home search, and what would help them take the next&nbsp;step.</div>
         <div class="win-facts"><span><b>5%</b> response rate</span></div>
         <div class="win-result"><span class="win-result-label" style="color: var(--green-deep);">Result</span>Gave Sales a ready priority list, and showed that most undecided buyers wanted help understanding what they could&nbsp;afford.</div>
@@ -674,11 +671,11 @@
 
     <div class="win-feature stagger-item" style="--stagger-i:5; background: var(--coral-gradient);">
       <div class="win-feature-text">
-        <span class="win-num count" style="color: var(--coral-deep);" data-to="20" data-prefix="+" data-suffix="%">+20%</span>
+        <span class="win-num win-num-sm count" style="color: var(--coral-deep);" data-to="20" data-prefix="+" data-suffix="%">+20%</span>
         <div class="win-num-label">more lapsed applicants came back to&nbsp;apply</div>
-        <div class="pillar-title">Rolling into the new year</div>
+        <h3 class="pillar-title">Rolling into the new year</h3>
         <div class="pillar-desc">Our holiday campaign invited borrowers to roll into the new year with no upfront closing costs, rolled into the loan, plus $500 off for applying before the ball dropped. We tested leading with the offer vs.&nbsp;education.</div>
-        <div class="win-result"><span class="win-result-label" style="color: var(--coral-deep);">Result</span>Leading with the offer more than doubled the lift of leading with education (+8%), at 99%&nbsp;confidence.</div>
+        <div class="win-result"><span class="win-result-label" style="color: var(--coral-text);">Result</span>Leading with the offer more than doubled the lift of leading with education (+8%), at 99%&nbsp;confidence.</div>
       </div>
       <figure class="email-frame">
         <div class="email-live" role="img" aria-label="Holiday campaign email: a green header reading Roll into the new year with no upfront closing costs, with a Get started button, above an animation of white circles rolling across a wave.">
@@ -695,7 +692,7 @@
 
     <div class="rapid stagger-item" style="--stagger-i:6">
       <div class="sub-label" style="margin-top: 0;">Rapid response</div>
-      <div class="rapid-title">Turning market news into&nbsp;conversions.</div>
+      <h3 class="rapid-title">Turning market news into&nbsp;conversions.</h3>
       <p class="detail-text">When rates hit lows or regulations changed, accurate, legally reviewed messaging had to reach massive audiences,&nbsp;fast. We turned it into a repeatable&nbsp;playbook.</p>
       <div class="rapid-pillars">
         <div class="rapid-pillar"><strong>Speed</strong>Savings went live the same day the 2021 FHFA fee removal was&nbsp;announced.</div>
@@ -705,28 +702,28 @@
       <ol class="moments">
         <li class="moment">
           <div class="moment-date">Jul 2020</div>
-          <div class="moment-event">Rates hit record lows</div>
+          <h4 class="moment-event">Rates hit record lows</h4>
           <span class="win-num count" style="color: var(--green-deep);" data-to="2.3" data-dec="1" data-suffix="x">2.3x</span>
           <div class="moment-label">more likely to&nbsp;apply</div>
           <div class="moment-detail">Half of new refinance applications came from past applicants we won&nbsp;back.</div>
         </li>
         <li class="moment">
           <div class="moment-date">Jul 2020</div>
-          <div class="moment-event">Rates drop below 3%</div>
+          <h4 class="moment-event">Rates drop below 3%</h4>
           <span class="win-num count" style="color: var(--coral-deep);" data-to="1.9" data-dec="1" data-suffix="x">1.9x</span>
           <div class="moment-label">more likely to&nbsp;apply</div>
           <div class="moment-detail">Drove applications from every stage of the funnel, from new leads to past&nbsp;applicants.</div>
         </li>
         <li class="moment">
           <div class="moment-date">Sep 2020</div>
-          <div class="moment-event">FHFA fee announced</div>
+          <h4 class="moment-event">FHFA fee announced</h4>
           <span class="win-num count" style="color: var(--teal-deep);" data-to="61" data-prefix="+" data-suffix="%">+61%</span>
           <div class="moment-label">more likely to&nbsp;apply</div>
           <div class="moment-detail">About $850K in revenue from locked&nbsp;loans.</div>
         </li>
         <li class="moment">
           <div class="moment-date">Jul 2021</div>
-          <div class="moment-event">FHFA fee removed</div>
+          <h4 class="moment-event">FHFA fee removed</h4>
           <span class="win-num count" style="color: var(--green-deep);" data-to="430">430</span>
           <div class="moment-label">rate locks in 3&nbsp;days</div>
           <div class="moment-detail">Our strongest weekend campaign at the&nbsp;time.</div>
@@ -735,68 +732,8 @@
     </div>
   </section>
 
-  <section class="narrative reveal" id="how-i-work">
-    <div class="section-label">How I Work</div>
-    <div class="pillar-grid">
-      <div class="pillar-card stagger-item" style="--stagger-i:0; background: var(--green-gradient);">
-        <div class="pillar-title">Resourceful by nature</div>
-        <div class="pillar-desc">Tight budgets, lean experiments. I find what's worth scaling before investing&nbsp;further.</div>
-      </div>
-      <div class="pillar-card stagger-item" style="--stagger-i:1; background: var(--coral-gradient);">
-        <div class="pillar-title">Data-first, felt personal</div>
-        <div class="pillar-desc">Data shows me what's needed. I turn that into a strategy that feels&nbsp;personal.</div>
-      </div>
-      <div class="pillar-card stagger-item" style="--stagger-i:2; background: var(--teal-gradient);">
-        <div class="pillar-title">Calm in ambiguity</div>
-        <div class="pillar-desc">No roadmap? I build my own, tied to the org's broader KPIs and&nbsp;goals.</div>
-      </div>
-      <div class="pillar-card stagger-item" style="--stagger-i:3; background: var(--green-gradient);">
-        <div class="pillar-title">Cross-functional by design</div>
-        <div class="pillar-desc">Engineering, product, compliance, leadership. I translate so nothing gets lost in the&nbsp;handoff.</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="narrative reveal" id="how-i-lead">
-    <div class="section-label">How I Lead</div>
-    <div class="sub-label stagger-item" style="--stagger-i:0">Leadership philosophy</div>
-    <div class="philosophy stagger-item" style="--stagger-i:1">Empathy doesn't cost you&nbsp;excellence.</div>
-
-    <div class="sub-label stagger-item" style="--stagger-i:2">Team</div>
-    <p class="detail-text before-more stagger-item" style="--stagger-i:3">
-      At Better.com, I led a dual-function team of 10 spanning lifecycle/CRM strategy and content. I owned the architecture behind it: the processes, roadmaps, and analytics that kept the program healthy across Better's suite of tools. Each direct report managed their own supporting lifecycle program with real&nbsp;autonomy.
-    </p>
-    <div class="more" id="leadMore"><div><div class="more-inner">
-      <p class="detail-text">When it counted, I stepped in, sometimes hands-on with the details, sometimes clearing the way so they could focus on delivering great&nbsp;work.</p>
-      <p class="callout">Not a single outage or dip in performance under my watch. Every campaign launched on time, without error. That kind of consistency comes from a launch and QA process rigorous enough to move fast with&nbsp;precision.</p>
-      <p class="detail-text">I authored a comprehensive <strong>career progression framework</strong> for the lifecycle and CRM team, defining what growth looked like at every level. But what I'm proudest of isn't metrics or scores &mdash; it's relationships that outlast the org&nbsp;chart.</p>
-      <p class="detail-text">Ask my former team about the&nbsp;👠.</p>
-    </div></div></div>
-    <button class="btn btn-secondary toggle stagger-item" style="--stagger-i:4" id="leadToggle" aria-expanded="false" aria-controls="leadMore"><span>Show more</span><span class="glyph" aria-hidden="true">&searr;</span></button>
-
-    <div class="sub-label stagger-item" style="--stagger-i:5">Recognition</div>
-    <ul class="detail-list">
-      <li class="stagger-item" style="--stagger-i:6">Earned high leadership satisfaction scores at a company of 4,000&nbsp;employees.</li>
-      <li class="stagger-item" style="--stagger-i:7">Recognized as an Iterable Insider (formerly Iterable Marketing Master) four years&nbsp;running.</li>
-      <li class="stagger-item" style="--stagger-i:8">May 2021 CEO's &ldquo;Crushing It Award&rdquo;&nbsp;winner.</li>
-    </ul>
-  </section>
-
-  <section class="narrative reveal" id="how-i-use-ai">
-    <div class="section-label">How I Use AI</div>
-    <div class="philosophy stagger-item" style="--stagger-i:0">Moving faster without losing what needs a human&nbsp;touch.</div>
-    <ul class="detail-list">
-      <li class="stagger-item" style="--stagger-i:1">Automate execution with native AI tools built into marketing&nbsp;CRMs</li>
-      <li class="stagger-item" style="--stagger-i:2">Direct agentic AI to plan and execute multi-step marketing&nbsp;tasks</li>
-      <li class="stagger-item" style="--stagger-i:3">Scaffold cross-client HTML emails with AI, then refine by&nbsp;hand</li>
-      <li class="stagger-item" style="--stagger-i:4">Model usage trends and forecasts to inform decisions like contract&nbsp;negotiations</li>
-      <li class="stagger-item" style="--stagger-i:5">Cut production time on executive collateral without sacrificing&nbsp;polish</li>
-      <li class="stagger-item" style="--stagger-i:6">Package AI workflows a team can run&nbsp;autonomously</li>
-    </ul>
-  </section>
-
-  <section class="journey reveal" id="short-version">
-    <div class="section-label">The Short Version</div>
+  <section class="journey reveal" id="experience">
+    <h2 class="section-label">Experience</h2>
     <div class="journey-grid">
     <div class="journey-text">
     <div class="timeline">
@@ -805,7 +742,7 @@
         <span class="tl-role">Sr. Director, Consumer Marketing</span>
         <span class="tl-company">&middot; Renew</span>
         <span class="tl-dates">2022&ndash;2026</span>
-        <div class="tl-detail">Built lifecycle, brand, product, and partner marketing from seed through Series&nbsp;A.<span class="tl-sub">Established a partner learning hub, video walkthroughs, one-pagers, how-to guides, so operators could&nbsp;self-serve</span></div>
+        <div class="tl-detail">Built lifecycle, brand, product, and partner marketing from seed through Series&nbsp;A.<span class="tl-sub">Established a partner learning hub (video walkthroughs, one-pagers, how-to guides) so operators could&nbsp;self-serve.</span></div>
       </div>
       <div class="tl-item stagger-item" style="--stagger-i:1">
         <span class="tl-role">Director of Marketing</span>
@@ -825,6 +762,11 @@
         <span class="tl-dates">2019</span>
         <div class="tl-detail">Owned B2C email, ~24% of acquisition&nbsp;revenue.<span class="tl-sub">A winback series delivered a 102% lift over organic&nbsp;reactivations.</span></div>
       </div>
+      <div class="tl-item stagger-item" style="--stagger-i:4">
+        <span class="tl-role">Earlier</span>
+        <span class="tl-dates">2012&ndash;2019</span>
+        <div class="tl-detail">Dell &middot; Salsa&nbsp;Labs &middot; SaleCycle &middot; CauseForce &middot; Beautycounter &middot; NTP&nbsp;Productions</div>
+      </div>
     </div>
     <p class="resume-note">That's just the highlight reel. <a href="mailto:contact@chamsified.com">Reach out</a> for my full resume or to talk&nbsp;shop.</p>
     </div>
@@ -837,8 +779,41 @@
     </div>
   </section>
 
+  <section class="narrative reveal" id="how-i-lead">
+    <h2 class="section-label">How I Lead</h2>
+    <p class="philosophy stagger-item" style="--stagger-i:1">Empathy doesn't cost you&nbsp;excellence.</p>
+
+    <h3 class="sub-label stagger-item" style="--stagger-i:2">Team</h3>
+    <p class="detail-text stagger-item" style="--stagger-i:3">
+      At Better.com, I led a dual-function team of 10 spanning lifecycle/CRM strategy and content. I owned the architecture behind it: the processes, roadmaps, and analytics that kept the program healthy across Better's suite of tools. Each direct report managed their own supporting lifecycle program with real&nbsp;autonomy.
+    </p>
+    <p class="callout stagger-item" style="--stagger-i:4">Not a single outage or dip in performance under my watch. Every campaign launched on time, without error. That kind of consistency comes from a launch and QA process rigorous enough to move fast with&nbsp;precision.</p>
+    <p class="detail-text stagger-item" style="--stagger-i:4">I authored a comprehensive <strong>career progression framework</strong> for the lifecycle and CRM team, defining what growth looked like at every level. But what I'm proudest of isn't metrics or scores. It's relationships that outlast the org&nbsp;chart.</p>
+    <p class="detail-text stagger-item" style="--stagger-i:4">Ask my former team about the&nbsp;👠.</p>
+
+    <h3 class="sub-label stagger-item" style="--stagger-i:5">Recognition</h3>
+    <ul class="detail-list">
+      <li class="stagger-item" style="--stagger-i:6">Earned high leadership satisfaction scores at a company of 4,000&nbsp;employees.</li>
+      <li class="stagger-item" style="--stagger-i:7">Recognized as an Iterable Insider (formerly Iterable Marketing Master) four years&nbsp;running.</li>
+      <li class="stagger-item" style="--stagger-i:8">May 2021 CEO's &ldquo;Crushing It Award&rdquo;&nbsp;winner.</li>
+    </ul>
+  </section>
+
+  <section class="narrative reveal" id="how-i-use-ai">
+    <h2 class="section-label">How I Use AI</h2>
+    <p class="philosophy stagger-item" style="--stagger-i:0">Moving faster without losing what needs a human&nbsp;touch.</p>
+    <ul class="detail-list">
+      <li class="stagger-item" style="--stagger-i:1">Automate execution with native AI tools built into marketing&nbsp;CRMs</li>
+      <li class="stagger-item" style="--stagger-i:2">Direct agentic AI to plan and execute multi-step marketing&nbsp;tasks</li>
+      <li class="stagger-item" style="--stagger-i:3">Scaffold cross-client HTML emails with AI, then refine by&nbsp;hand</li>
+      <li class="stagger-item" style="--stagger-i:4">Model usage trends and forecasts to inform decisions like contract&nbsp;negotiations</li>
+      <li class="stagger-item" style="--stagger-i:5">Cut production time on executive collateral without sacrificing&nbsp;polish</li>
+      <li class="stagger-item" style="--stagger-i:6">Package AI workflows a team can run&nbsp;autonomously</li>
+    </ul>
+  </section>
+
   <section class="personal reveal" id="human-side">
-    <div class="section-label">The Human Side</div>
+    <h2 class="section-label">The Human Side</h2>
     <div class="stamp-grid">
       <div class="stamp stagger-item" style="--stagger-i:0">
         <span class="stamp-icon">🌱</span>
@@ -849,28 +824,12 @@
         Globetrotter. Ask me about my last trip, or my&nbsp;next.
       </div>
       <div class="stamp stagger-item" style="--stagger-i:2">
-        <span class="stamp-icon">🐕</span>
-        Proud mom of a GSD mix rescue. She's the real&nbsp;boss.
-      </div>
-      <div class="stamp stagger-item" style="--stagger-i:3">
         <span class="stamp-icon">🏋️</span>
         Newly obsessed with strength training. My PRs are the KPIs I track for&nbsp;fun.
       </div>
-      <div class="stamp stagger-item" style="--stagger-i:4">
-        <span class="stamp-icon">😉</span>
-        Can't wink. At all. I'm working on&nbsp;it.
-      </div>
-      <div class="stamp stagger-item" style="--stagger-i:5">
-        <span class="stamp-icon">🍰</span>
-        Don't ask to share my&nbsp;cheesecake.
-      </div>
-      <div class="stamp stagger-item" style="--stagger-i:6">
+      <div class="stamp stagger-item" style="--stagger-i:3">
         <span class="stamp-icon">😏</span>
         Slackmojis give me&nbsp;life.
-      </div>
-      <div class="stamp stagger-item" style="--stagger-i:7">
-        <span class="stamp-icon">🤭</span>
-        Can't resist a pun.&nbsp;Ever.
       </div>
     </div>
   </section>
@@ -934,29 +893,25 @@
       reveals.forEach(function (el) { observer.observe(el); });
     }
 
-    // Show more (How I Lead)
-    var lt = document.getElementById('leadToggle'), lm = document.getElementById('leadMore');
-    if (lt && lm) {
-      lt.addEventListener('click', function () {
-        var o = lm.classList.toggle('open');
-        lt.setAttribute('aria-expanded', o);
-        lt.firstElementChild.textContent = o ? 'Show less' : 'Show more';
-      });
-    }
-
     var navLinks = document.querySelectorAll('.topnav a');
-    var sections = Array.prototype.map.call(navLinks, function (a) {
-      return document.querySelector(a.getAttribute('href'));
-    });
+    // Which menu link lights up for each part of the page (sections not in the menu light up none)
+    var navMap = [
+      ['results', '#results'], ['results-better', '#results'], ['experience', '#experience'],
+      ['how-i-lead', '#how-i-lead'], ['how-i-use-ai', '#how-i-use-ai'], ['human-side', ''], ['contact', '#contact']
+    ];
 
     function onScroll() {
-      var pos = window.scrollY + 120;
-      var activeIndex = -1;
-      sections.forEach(function (sec, i) {
-        if (sec && sec.offsetTop <= pos) activeIndex = i;
+      var pos = window.scrollY + 120, current = '';
+      navMap.forEach(function (m) {
+        var sec = document.getElementById(m[0]);
+        if (sec && sec.offsetTop <= pos) current = m[1];
       });
-      navLinks.forEach(function (a, i) {
-        a.classList.toggle('active', i === activeIndex);
+      // Contact is too short to reach the top, so switch to it at the bottom of the page
+      if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = '#contact';
+      navLinks.forEach(function (a) {
+        var on = a.getAttribute('href') === current;
+        a.classList.toggle('active', on);
+        if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
       });
     }
 
